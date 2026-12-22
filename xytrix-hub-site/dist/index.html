@@ -132,8 +132,17 @@
       .support .action { margin-top: .1rem; min-width: min(100%, 14rem); }
       .foot { margin: 2.5rem 0 0; text-align: center; color: #788294; font-size: .78rem; }
       .soon { color: #aeb7c7; }
+      .qr-dialog {
+        width: min(22rem, calc(100% - 2rem)); padding: 1rem; border: 1px solid var(--line); border-radius: 1.2rem;
+        color: var(--ink); background: #111722; box-shadow: 0 24px 80px rgba(0,0,0,.55);
+      }
+      .qr-dialog::backdrop { background: rgba(3,5,10,.78); backdrop-filter: blur(6px); }
+      .qr-dialog-inner { display: grid; justify-items: center; gap: .8rem; }
+      .qr-dialog h3 { margin: .15rem 0 0; }
+      .qr-dialog img { width: min(15rem, 70vw); height: auto; image-rendering: pixelated; border-radius: .55rem; background: #fff; }
+      .qr-dialog .close-qr { width: 100%; background: var(--lime); color: #151a0c; }
       @media (min-width: 620px) { .social-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-      @media (min-width: 980px) { .social-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .game-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+      @media (min-width: 980px) { .social-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .game-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
       @media (max-width: 680px) {
         .hero-main { grid-template-columns: 1fr; padding: 2.8rem 0 2rem; }
         .hero-visual { min-height: 11rem; }
@@ -182,7 +191,7 @@
         </div>
         <div class="hero-stats" aria-label="ข้อมูล Xytrix Hub">
           <div class="stat"><strong>07</strong><span>ช่องทางโซเชียล</span></div>
-          <div class="stat"><strong>03</strong><span>เกมที่เล่น</span></div>
+          <div class="stat"><strong>04</strong><span>เกมที่เล่น</span></div>
           <div class="stat"><strong>01</strong><span>คอมมูนิตี้เดียวกัน</span></div>
         </div>
       </header>
@@ -200,6 +209,13 @@
       </section>
       <p class="foot">© <span id="year"></span> Xytrix Hub · แล้วเจอกันในเกม</p>
     </main>
+    <dialog class="qr-dialog" id="qr-dialog" aria-labelledby="qr-title">
+      <div class="qr-dialog-inner">
+        <h3 id="qr-title">QRCode PUBG Mobile</h3>
+        <img id="qr-image" src="" alt="QR Code สำหรับเพิ่มเพื่อน PUBG Mobile">
+        <button class="close-qr" type="button" data-close-qr>ปิด</button>
+      </div>
+    </dialog>
     <script>
       /*
        * จุดตั้งค่ากลาง — ใส่ข้อมูลจริงของคุณที่นี่เพียงจุดเดียว
@@ -219,7 +235,8 @@
         games: {
           rov:  { name: "Xytrix", uid: "1329692011594866" },
           mlbb: { name: "Xytrix", userId: "1987258870", zoneId: "19342" },
-          roblox: { username: "N7K_57", profileUrl: "https://www.roblox.com/share?code=b3d3211411227249a83040058a26c461&type=Profile&source=ProfileShare&stamp=1795073945033" }
+          roblox: { username: "N7K_57", profileUrl: "https://www.roblox.com/share?code=b3d3211411227249a83040058a26c461&type=Profile&source=ProfileShare&stamp=1795073945033" },
+          pubg: { name: "Xytrix", characterId: "52357941553", qrImage: "assets/pubg-profile-qr.png" }
         },
         supportUrl: "https://ezdn.app/xytrix" // เช่น "https://..."
       };
@@ -259,6 +276,11 @@
           <div class="card-top"><span class="icon game-icon" aria-hidden="true"><img src="https://cdn.simpleicons.org/roblox/FFFFFF" alt="" loading="lazy"></span><div><h3 class="card-title">Roblox</h3><p class="handle">ชื่อผู้เล่น: ${shown(HUB_CONFIG.games.roblox.username)}</p></div></div>
           <div class="game-values"><div class="value"><small>สถานะ</small><strong>${HUB_CONFIG.games.roblox.username ? "พร้อมเล่น" : '<span class="soon">เร็ว ๆ นี้</span>'}</strong></div><div class="value"><small>แพลตฟอร์ม</small><strong>Roblox</strong></div></div>
           <div class="button-row">${copyButton(HUB_CONFIG.games.roblox.username, "คัดลอกชื่อผู้เล่น")}${external(HUB_CONFIG.games.roblox.profileUrl, "เปิดโปรไฟล์ Roblox")}</div>
+        </article>
+        <article class="card">
+          <div class="card-top"><span class="icon game-icon" aria-hidden="true"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzs7UHP_vh_qmKADBw_z5i0JGgPdRzjzKbfV9Bz7garM15db0cF5RvySep&amp;s=10" alt="" loading="lazy"></span><div><h3 class="card-title">PUBG Mobile</h3><p class="handle">ชื่อในเกม: ${shown(HUB_CONFIG.games.pubg.name)}</p></div></div>
+          <div class="game-values"><div class="value"><small>Character ID</small><strong>${shown(HUB_CONFIG.games.pubg.characterId)}</strong></div><div class="value"><small>สถานะ</small><strong>${HUB_CONFIG.games.pubg.characterId ? "พร้อมเล่น" : '<span class="soon">เร็ว ๆ นี้</span>'}</strong></div></div>
+          <div class="button-row">${copyButton(HUB_CONFIG.games.pubg.characterId, "คัดลอก Character ID")}${HUB_CONFIG.games.pubg.qrImage ? '<button type="button" data-open-qr>ดู QR เพิ่มเพื่อน</button>' : ""}</div>
         </article>`;
 
       document.getElementById("support-card").innerHTML = `
@@ -273,6 +295,21 @@
       document.getElementById("year").textContent = new Date().getFullYear();
 
       document.addEventListener("click", async (event) => {
+        const qrOpenButton = event.target.closest("[data-open-qr]");
+        if (qrOpenButton) {
+          const dialog = document.getElementById("qr-dialog");
+          document.getElementById("qr-image").src = esc(HUB_CONFIG.games.pubg.qrImage);
+          dialog.showModal();
+          return;
+        }
+        if (event.target.id === "qr-dialog") {
+          event.target.close();
+          return;
+        }
+        if (event.target.closest("[data-close-qr]")) {
+          document.getElementById("qr-dialog").close();
+          return;
+        }
         const button = event.target.closest("[data-copy]");
         if (!button) return;
         const original = button.dataset.label;
